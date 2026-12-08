@@ -1,16 +1,17 @@
 /*
- * Google Analytics 4 with cookie consent (UK GDPR / PECR style opt-in).
+ * Google Tag Manager (GA4 is configured inside the container) with cookie consent (UK GDPR / PECR style opt-in).
  *
- * - Nothing is loaded and no banner is shown while GA_ID is empty.
- * - Google's script is requested only after the visitor presses "Accept".
+ * - Nothing is loaded and no banner is shown while GTM_ID is empty.
+ * - Google's script (GTM) is requested only after the visitor presses "Accept".
  * - The choice is remembered for 180 days; "Cookies" in the footer reopens the banner.
  * - Advertising storage and ad personalisation are always off.
  *
- * To switch on: put the Measurement ID (G-XXXXXXXXXX) into GA_ID below.
+ * Events are pushed to dataLayer as {event: name, ...}; in GTM use them as Custom Event triggers
+ * (generate_lead, whatsapp_click, email_click, phone_click, social_click, section_switch).
  */
 (function () {
   'use strict';
-  var GA_ID = '';
+  var GTM_ID = 'GTM-5CXSGQNL';
   var KEY = 'kp_cookie_consent';
   var DAYS = 180;
 
@@ -19,7 +20,7 @@
   hide.textContent = '[data-cookie-settings]{display:none !important}html[data-ga] [data-cookie-settings]{display:inline !important}';
   document.head.appendChild(hide);
 
-  if (!GA_ID) return;
+  if (!GTM_ID) return;
   document.documentElement.setAttribute('data-ga', 'on');
 
   // ---- storage -----------------------------------------------------------
@@ -43,12 +44,11 @@
   function loadGA() {
     if (loaded) return;
     loaded = true;
+    window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     var s = document.createElement('script');
     s.async = true;
-    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(GTM_ID);
     document.head.appendChild(s);
-    gtag('js', new Date());
-    gtag('config', GA_ID, { allow_google_signals: false, allow_ad_personalization_signals: false, cookie_flags: 'SameSite=Lax;Secure' });
   }
   function expireGaCookies() {
     var host = location.hostname, parts = host.split('.'), roots = [host, '.' + host];
@@ -74,7 +74,9 @@
   // ---- events ------------------------------------------------------------
   window.kpTrack = function (name, params) {
     if (readChoice() !== 'granted') return;
-    gtag('event', name, params || {});
+    var d = { event: name };
+    for (var k in (params || {})) d[k] = params[k];
+    window.dataLayer.push(d);
   };
   function section(path) {
     if (/^\/commercial(\/|$)/.test(path)) return 'commercial';
