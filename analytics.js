@@ -11,7 +11,7 @@
  */
 (function () {
   'use strict';
-  var GTM_ID = 'GTM-5CXSGQNL';
+  var GTM_ID = 'GTM-WN4RN8KG';
   var KEY = 'kp_cookie_consent';
   var DAYS = 180;
 
