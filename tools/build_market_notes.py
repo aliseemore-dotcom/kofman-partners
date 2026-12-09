@@ -52,12 +52,12 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 img{max-width:100%;height:auto;display:block}
 h1,h2,p,figure,blockquote,ol{margin:0}
 .lab,.cap,.src,.over{font-family:'Geist Mono',ui-monospace,monospace;font-weight:400;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.lab{display:block;color:var(--steel)}
+.lab{display:block;color:var(--steel);line-height:1.2}
 .dark .lab,.box .lab{color:var(--onblack)}
 .wrap{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px)}
 section{padding:clamp(40px,5.5vw,76px) 0}
 .dark{background:var(--black);color:#fff}
-.two{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,72px);align-items:start}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
 header.top{position:sticky;top:0;z-index:30;background:var(--black);border-bottom:1px solid rgba(255,255,255,.14)}
 header.top .in{max-width:1120px;margin:0 auto;padding:12px clamp(20px,5vw,48px);display:flex;align-items:center;justify-content:space-between;gap:20px}
 header.top img{width:min(220px,46vw);height:auto}
@@ -88,8 +88,8 @@ h2{font-weight:400;font-size:clamp(26px,3.2vw,40px);line-height:1.14;letter-spac
 .dark .cap{color:var(--onblack)}
 .stack{display:grid;gap:24px}
 .mapsec{background:#EEF0F1;padding:clamp(32px,4.5vw,56px) 0}
-.mapsec .two{align-items:center}
-.mapsec figure{margin:0;position:relative;max-width:460px;justify-self:end;width:100%;background:#EEF0F1}
+.mapsec .two{align-items:end}
+.mapsec figure{margin:0;position:relative;max-width:460px;justify-self:start;width:100%;background:#EEF0F1}
 .mapsec .cap{position:absolute;right:8px;top:8px;margin:0;background:rgba(238,240,241,.92);padding:4px 8px;color:var(--char)}
 .mapbox{background:var(--black);color:#fff;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:8px;max-width:380px}
 .mapbox .lab{color:var(--onblack);font-size:10px}
@@ -186,7 +186,7 @@ def build():
         '<p>A family had spent almost two years searching for a London home with other agents, without success. They wanted a new three-bedroom apartment of around 100 sq m in Marylebone.</p>'
         '<p>We found it through our own network: a fully renovated apartment on the Hyde Park side of Marylebone that was never listed publicly. The family were the first to view it, while works were still under way.</p>'
         '<p>We negotiated the finish to the family\'s own specification, including parquet and colours, and secured air conditioning, for which freeholder consent may be required, depending on the lease and building requirements. We ran the legal process in parallel with the renovation, so contracts were exchanged on the day the home was ready, within the family\'s budget.</p></div></div>'
-        '<figure style="max-width:380px;justify-self:end;width:100%">' + P("photo_marylebone", MARY, "Renovated apartment with herringbone parquet flooring and tall windows", sizes="(max-width:860px) 90vw, 380px") + '<figcaption class="cap">THE APARTMENT, ON COMPLETION</figcaption></figure></div></div></section>')
+        '<figure style="max-width:380px;justify-self:start;width:100%">' + P("photo_marylebone", MARY, "Renovated apartment with herringbone parquet flooring and tall windows", sizes="(max-width:860px) 90vw, 380px") + '<figcaption class="cap">THE APARTMENT, ON COMPLETION</figcaption></figure></div></div></section>')
     # 5.6 London map
     add(mapfig("london", "Marylebone, London", "Three bedrooms, around 100 sq m. Never listed publicly.", "Street map of central London showing Marylebone, Mayfair, Knightsbridge, Belgravia and Kensington"))
     # 5.7 testimonial
