@@ -123,9 +123,28 @@ h2{font-weight:400;font-size:clamp(26px,3.2vw,40px);line-height:1.14;letter-spac
 footer{background:var(--black);color:rgba(255,255,255,.6);padding:32px 0 40px}
 footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 footer a{text-decoration:none}footer a:hover{color:#fff}
+.hero{padding:clamp(40px,6vw,76px) 0 clamp(36px,5vw,64px)}
+.intro{padding:clamp(28px,4vw,48px) 0}
+.introrow{display:flex;align-items:center;justify-content:space-between;gap:24px 48px;flex-wrap:wrap}
+.intro p.lead{max-width:52ch}
+.dl{margin-top:0;border:1px solid var(--black);padding:14px 26px;text-decoration:none;letter-spacing:.16em}
+.dl:hover{background:var(--black);color:#fff}
+picture{display:block}
+.city{border-top:4px solid var(--black)}
+.photo-two{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
+.photo-two .ph{height:100%;min-height:320px}
+.photo-two .ph picture,.photo-two .ph img{height:100%}
+.photo-two .ph img{object-fit:cover}
+.case-two{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+.tall img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.result{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center}
+header.top nav a.navcta{border:1px solid rgba(255,255,255,.5);padding:9px 16px;color:#fff}
+header.top nav a.navcta:hover{background:#fff;color:var(--black)}
+header.top nav a.on{color:#fff;box-shadow:0 1px 0 0 #fff}
+header.top nav a.navcta.on{background:#fff;color:var(--black);box-shadow:none}
 @media (max-width:1000px){.figs.row{grid-template-columns:1fr 1fr}}
-@media (max-width:860px){.two{grid-template-columns:1fr}.view{grid-template-columns:1fr}}
-@media (max-width:640px){.figs,.figs.row{grid-template-columns:1fr}.mapbox{position:static;max-width:none}.mapfig .cap{top:auto;bottom:auto;position:static;display:block}}
+@media (max-width:860px){.two,.photo-two,.case-two,.result{grid-template-columns:1fr}.view{grid-template-columns:1fr}.photo-two .ph{height:auto;min-height:0}.photo-two .ph picture,.photo-two .ph img{height:auto}.tall{max-width:440px}.dl{margin-top:4px}}
+@media (max-width:640px){.figs,.figs.row{grid-template-columns:1fr 1fr}.quote .figs{grid-template-columns:1fr}.num{font-size:32px}.fig p{font-size:14px}.mapbox{position:static;max-width:none}.mapfig .cap,.osm{position:static;display:block;margin:0}.osm{padding:8px 14px}}
 @media (max-width:520px){header.top nav a{font-size:10px;letter-spacing:.1em}body{font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
@@ -165,32 +184,32 @@ def build():
 <body>
 <header class="top"><div class="in">
   <a href="/" aria-label="Kofman + Partners, home"><img src="%(a)slogo_white_noLondon.png" alt="Kofman + Partners" width="1188" height="57"></a>
-  <nav aria-label="Article sections"><a href="#london">London</a><a href="#dubai">Dubai</a><a href="#our-view">Our view</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Article sections"><a href="#london">London</a><a href="#dubai">Dubai</a><a href="#our-view">Our view</a><a class="navcta" href="#contact">Contact</a></nav>
 </div></header>
 <main>
 """ % dict(site=SITE, slug=SLUG, a=A, css=CSS))
     # 5.1 hero
     add('<section class="dark hero"><div class="wrap"><span class="lab">DECEMBER 2026 · MARKET NOTES</span><h1>London. Dubai. Beyond.</h1><p class="stand">What we\'re seeing in London and Dubai this winter</p></div></section>')
     # 5.2 intro
-    add('<section class="intro"><div class="wrap"><!-- COPY: pending approval --><p class="lead">Welcome to our first market notes: a short note on what we\'re seeing across London and Dubai, and what it means if you\'re considering your next move.</p>'
+    add('<section class="intro"><div class="wrap introrow"><!-- COPY: pending approval --><p class="lead">Welcome to our first market notes: a short note on what we\'re seeing across London and Dubai, and what it means if you\'re considering your next move.</p>'
         '<!-- TODO: replace href="#" with the final approved PDF --><a class="dl" href="#" data-event="pdf_download" data-analytics="market_notes_pdf">Download the PDF</a></div></section>')
     # 5.3 London market (text left, image right)
-    add('<section id="london"><div class="wrap"><div class="two"><div><span class="lab">LONDON</span><h2>Quieter overall, competitive at the top</h2><div class="copy">'
+    add('<section id="london" class="city"><div class="wrap"><div class="two photo-two"><div><span class="lab">LONDON</span><h2>Quieter overall, competitive at the top</h2><div class="copy">'
         '<p>Prime central London prices are down 2.1% in the year to October (Knight Frank).</p>'
         '<p>The very top of the market tells a different story. Savills recorded 93 sales above £5 million in Q3 2026. Transactions fell 12% year on year, but total spend fell by only 3%. Homes above £10 million now account for 62% of spending in the £5m+ market, the highest share in seven years.</p></div>'
         + thismeans("Below the top tier, buyers have room to negotiate. At the very top, the best homes still move quickly, and many of the strongest opportunities never reach the open market.") + '</div>'
-        + photo(P("ph_london_living_room", LONDON_LIV, "Bright living room with tall windows and views across central London", sizes="(max-width:860px) 100vw, 520px")) + '</div></div></section>')
+        + photo(P("ph_london_living_room", LONDON_LIV, "Bright living room with tall windows and views across central London", sizes="(max-width:860px) 100vw, 600px")) + '</div></div></section>')
     # 5.4 London figures (heading left, 2x2 right)
     add('<section style="padding-top:0"><div class="wrap"><span class="lab">LONDON · £5M+ MARKET · Q3 2026</span><h2>Fewer sales, but spending held up</h2><div class="figs row">'
         + fig("−12%", "Transactions above £5m, year on year") + fig("−3%", "Total spend above £5m, year on year")
         + fig("62%", "of £5m+ spending is on homes above £10m, the highest share in seven years") + fig("−2.1%", "Prime central London prices, year to October")
         + '</div><span class="src">SOURCES: SAVILLS, KNIGHT FRANK</span></div></section>')
     # 5.5 London case study
-    add('<section style="padding-top:0"><div class="wrap"><div class="two"><div><span class="lab">FROM OUR DESK · LONDON</span><h2>Marylebone. A family home found off-market</h2><div class="copy">'
+    add('<section style="padding-top:0"><div class="wrap"><div class="two case-two"><div><span class="lab">FROM OUR DESK · LONDON</span><h2>Marylebone. A family home found off-market</h2><div class="copy">'
         '<p>A family had spent almost two years searching for a London home with other agents, without success. They wanted a new three-bedroom apartment of around 100 sq m in Marylebone.</p>'
         '<p>We found it through our own network: a fully renovated apartment on the Hyde Park side of Marylebone that was never listed publicly. The family were the first to view it, while works were still under way.</p>'
         '<p>We negotiated the finish to the family\'s own specification, including parquet and colours, and secured air conditioning, for which freeholder consent may be required, depending on the lease and building requirements. We ran the legal process in parallel with the renovation, so contracts were exchanged on the day the home was ready, within the family\'s budget.</p></div></div>'
-        '<figure style="max-width:320px;justify-self:start;width:100%">' + P("photo_marylebone", MARY, "Renovated apartment with herringbone parquet flooring and tall windows", sizes="(max-width:860px) 90vw, 320px") + '<figcaption class="cap">THE APARTMENT, ON COMPLETION</figcaption></figure></div></div></section>')
+        '<figure class="tall">' + P("photo_marylebone", MARY, "Renovated apartment with herringbone parquet flooring and tall windows", sizes="(max-width:860px) 90vw, 440px") + '<figcaption class="cap">THE APARTMENT, ON COMPLETION</figcaption></figure></div></div></section>')
     # 5.6 London map
     add(mapfig("london", "Marylebone, London", "Three bedrooms, around 100 sq m. Never listed publicly.", "Street map of central London showing Marylebone, Mayfair, Knightsbridge, Belgravia and Kensington"))
     # 5.7 testimonial
@@ -202,9 +221,9 @@ def build():
         ("If you are thinking of renting or relocating.", "We would start with Marylebone, Mayfair, Knightsbridge, Belgravia and Kensington."),
         ("The asking price is a starting point.", "Below the top tier, buyers may have room to negotiate, and the price on the listing can sometimes come down.")]) + '</div></section>')
     # 5.9 Dubai market
-    add('<section id="dubai" style="border-top:1px solid var(--black)"><div class="wrap"><div class="two"><div><span class="lab">DUBAI</span><h2>Entering its next phase</h2><div class="copy"><p>Savills reported around 34,500 residential transactions worth AED 70.8 billion in Q3, with prime apartment prices up 4.0% year on year and villas and townhouses up 3.6%. At the ultra-prime end, Knight Frank recorded 86 sales above US$10 million, down from 131 in the previous quarter. October data from Property Finder points to a recovery in monthly activity.</p></div>'
+    add('<section id="dubai" class="city"><div class="wrap"><div class="two photo-two"><div><span class="lab">DUBAI</span><h2>Entering its next phase</h2><div class="copy"><p>Savills reported around 34,500 residential transactions worth AED 70.8 billion in Q3, with prime apartment prices up 4.0% year on year and villas and townhouses up 3.6%. At the ultra-prime end, Knight Frank recorded 86 sales above US$10 million, down from 131 in the previous quarter. October data from Property Finder points to a recovery in monthly activity.</p></div>'
         + thismeans("A more measured market rewards preparation. Motivated sellers and well-structured offers are creating real opportunities for buyers who know exactly what they want.") + '</div>'
-        + photo(P("ph_dubai_bedroom", DXB_BED, "Bedroom with floor-to-ceiling windows and a view of the Dubai skyline", sizes="(max-width:860px) 100vw, 520px")) + '</div></div></section>')
+        + photo(P("ph_dubai_bedroom", DXB_BED, "Bedroom with floor-to-ceiling windows and a view of the Dubai skyline", sizes="(max-width:860px) 100vw, 600px")) + '</div></div></section>')
     # 5.10 Dubai figures
     add('<section style="padding-top:0"><div class="wrap"><span class="lab">DUBAI · Q3 2026</span><h2>Prices rising, the very top cooling</h2><div class="figs row">'
         + fig("+4.0%", "Prime apartment prices, year on year") + fig("+3.6%", "Villas and townhouses, year on year")
@@ -217,15 +236,15 @@ def build():
         '<p>We sent the first option within a week. After six weeks of negotiation, we secured it at 15% below the asking price and below its original launch price.</p>'
         '<p>The deal also needed careful structuring. The client was buying with a mortgage that needed time for approval, while the seller had to move quickly. We structured the deal so both timelines held through to completion.</p>'
         '<p>As of November 2026, a comparable property in the same development was advertised at approximately 40% above our client\'s original purchase price. This represents an asking price, not a completed sale, independent valuation or realised investment return.</p></div></div>'
-        '<div class="stack"><figure>' + P("pen_interior_1", PEN1, "Spacious marble-floored living area with sliding glass doors opening onto canal views", sizes="(max-width:860px) 100vw, 520px") + '</figure>'
-        '<figure>' + P("pen_interior_2", PEN2, "Open-plan interior with glass walls overlooking the canal in Business Bay", sizes="(max-width:860px) 100vw, 520px") + '<figcaption class="cap">PENINSULA, BUSINESS BAY · CANAL VIEWS</figcaption></figure></div></div></div></section>')
+        '<div class="stack"><figure>' + P("pen_interior_1", PEN1, "Spacious marble-floored living area with sliding glass doors opening onto canal views", sizes="(max-width:860px) 100vw, 600px") + '</figure>'
+        '<figure>' + P("pen_interior_2", PEN2, "Open-plan interior with glass walls overlooking the canal in Business Bay", sizes="(max-width:860px) 100vw, 600px") + '<figcaption class="cap">PENINSULA, BUSINESS BAY · CANAL VIEWS</figcaption></figure></div></div></div></section>')
     # 5.12 Dubai map
     add(mapfig("dubai", "Peninsula, Business Bay", "Three bedrooms with canal views. 15% below asking.", "Street map of central Dubai showing Downtown, Business Bay, DIFC and Al Wasl"))
     # 5.13 result
-    add('<section class="dark"><div class="wrap"><div class="two" style="align-items:center"><figure class="ph" style="background:none">' + P("pen_exterior", PENX, "Exterior of a modern waterfront residential building in Business Bay", sizes="(max-width:860px) 100vw, 520px") + '</figure>'
-        '<div><span class="lab">THE RESULT</span><div class="num" style="margin-top:16px;font-size:clamp(56px,7vw,88px)">15%</div><p style="margin-top:14px;font-size:clamp(17px,1.8vw,21px);max-width:28ch;color:var(--onblack)">below the asking price, and below the original launch price</p></div></div></div></section>')
+    add('<section class="dark"><div class="wrap"><div class="two result"><figure class="ph" style="background:none">' + P("pen_exterior", PENX, "Exterior of a modern waterfront residential building in Business Bay", sizes="(max-width:860px) 100vw, 600px") + '</figure>'
+        '<div><span class="lab">THE RESULT</span><div class="num" style="margin-top:16px;font-size:clamp(88px,12vw,160px);line-height:.9">15%</div><p style="margin-top:14px;font-size:clamp(17px,1.8vw,21px);max-width:28ch;color:var(--onblack)">below the asking price, and below the original launch price</p></div></div></div></section>')
     # 5.14 Dubai view
-    add('<section><div class="wrap"><span class="lab">DUBAI · OUR VIEW FOR 2027</span><h2>What this means for you</h2>' + view_list([
+    add('<section id="our-view-dubai"><div class="wrap"><span class="lab">DUBAI · OUR VIEW FOR 2027</span><h2>What this means for you</h2>' + view_list([
         ("If you are considering a property purchase.", "Dubai continues to present opportunities for buyers, depending on their individual objectives. Recent market data indicates continued transaction activity and growth in selected segments. With the ultra-prime end cooling, buyers may have more time to choose and more room to agree terms."),
         ("If you are thinking of renting or relocating.", "We would start with Downtown, Business Bay, DIFC and the canal-front residences around them."),
         ("The asking price is a starting point.", "Where sellers are motivated, the price on the listing may be open to negotiation. Our client at Peninsula purchased 15% below the asking price.")]) + '</div></section>')
@@ -252,6 +271,7 @@ def build():
         '<p>Property values and rental income may rise or fall. Individual transaction outcomes are not necessarily representative of future results. All market information is subject to change.</p>'
         '<div class="co"><p>Kofman + Partners Limited · Registered in England and Wales, Company No. 10560257 · Registered office: 590 Green Lanes, London N13 5RY · Trading address: 12 Hay Hill, London W1J 8NR</p>'
         '<p>K P D Real Estate Brokerage L.L.C · RERA ORN 34639 · Business Bay, Dubai</p></div></div></section>')
+    add('<script>(function(){var ids=["london","our-view","dubai","our-view-dubai","contact"],map={"our-view-dubai":"our-view"},links={},t=0;document.querySelectorAll("header.top nav a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});function upd(){t=0;var cur=null,line=window.innerHeight*.4;ids.forEach(function(i){var el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<=line)cur=map[i]||i});Object.keys(links).forEach(function(k){links[k].classList.toggle("on",k===cur)})}window.addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(upd)},{passive:true});upd()})();</script>')
     add('</main><footer><div class="wrap"><div class="row"><span>©2026 Kofman + Partners Limited</span><a href="https://www.instagram.com/kofmanpartners" target="_blank" rel="noopener">Instagram</a><a href="https://uk.linkedin.com/company/kofmanpartners" target="_blank" rel="noopener">LinkedIn</a><a href="#" data-cookie-settings>Cookies</a><a href="%s" target="_blank" rel="noopener">Privacy</a><a href="/legal">Legal</a></div></div></footer></body></html>\n' % PRIVACY)
     out = os.path.join(ROOT, "insights", "market-notes-december-2026")
     os.makedirs(out, exist_ok=True)
