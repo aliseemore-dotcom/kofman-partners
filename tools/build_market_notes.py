@@ -29,11 +29,12 @@ PENX = ([640, 1024, 1600, 1681], 1681, 935)
 def P(name, spec, alt, **k): return pic(name, spec[0], spec[1], spec[2], alt, **k)
 
 def mapfig(city, title, text, alt):
-    img = ('<figure><picture><source type="image/webp" srcset="%smap_%s-1000.webp 1000w, %smap_%s-2000.webp 2000w" sizes="(max-width:860px) 90vw, 460px">'
-           '<img src="%smap_%s-1000.jpg" srcset="%smap_%s-1000.jpg 1000w, %smap_%s-2000.jpg 2000w" sizes="(max-width:860px) 90vw, 460px" width="2000" height="2828" alt="%s" loading="lazy" decoding="async"></picture>'
-           '<figcaption class="cap">LOCATION SHOWN APPROXIMATELY</figcaption></figure>') % (A, city, A, city, A, city, A, city, A, city, e(alt))
-    box = '<div class="mapbox"><span class="lab">FROM OUR DESK · %s</span><strong>%s</strong><span>%s</span></div>' % (city.upper(), e(title), e(text))
-    return '<section class="mapsec" data-city="%s"><div class="wrap"><div class="two">%s%s</div></div></section>' % (city, box, img)
+    pos = {"london": "50% 31%", "dubai": "50% 41%"}[city]
+    img = ('<figure class="mapfig"><picture><source type="image/webp" srcset="%smap_%s-2000.webp" sizes="(max-width:1120px) 100vw, 1120px">'
+           '<img src="%smap_%s-2000.jpg" sizes="(max-width:1120px) 100vw, 1120px" width="2000" height="2828" style="object-position:%s" alt="%s" loading="lazy" decoding="async"></picture>'
+           '<div class="mapbox"><span class="lab">FROM OUR DESK · %s</span><strong>%s</strong><span>%s</span></div>'
+           '<figcaption class="cap">LOCATION SHOWN APPROXIMATELY</figcaption><span class="osm">© OpenStreetMap contributors</span></figure>') % (A, city, A, city, pos, e(alt), city.upper(), e(title), e(text))
+    return '<section class="mapsec" data-city="%s"><div class="wrap">%s</div></section>' % (city, img)
 
 def fig(num, cap): return '<div class="fig"><div class="num">%s</div><p>%s</p></div>' % (num, e(cap))
 def thismeans(t): return '<div class="box"><span class="lab">WHAT THIS MEANS</span><p>%s</p></div>' % e(t)
@@ -79,22 +80,24 @@ h2{font-weight:400;font-size:clamp(26px,3.2vw,40px);line-height:1.14;letter-spac
 .box{background:var(--black);color:#fff;padding:clamp(20px,2.6vw,30px);margin-top:28px}
 .box p{margin-top:10px;font-size:16px;line-height:1.55}
 .figs{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(20px,3vw,40px)}
+.figs.row{grid-template-columns:repeat(4,1fr)}
 .fig{border-top:1px solid var(--steel);padding:20px 0 26px}
-.num{font-family:Geist,sans-serif;font-weight:400;font-size:clamp(46px,5.4vw,64px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
+.num{font-family:Geist,sans-serif;font-weight:400;font-size:clamp(34px,3.6vw,46px);line-height:1;letter-spacing:-.03em;white-space:nowrap}
 .fig p{margin-top:10px;font-size:15px;line-height:1.5;max-width:28ch}
 .dark .fig{border-top-color:rgba(255,255,255,.3)}
 .src{display:block;margin-top:14px;color:var(--steel);font-size:10px}
 .cap{display:block;color:var(--steel);margin-top:10px;font-size:10px}
 .dark .cap{color:var(--onblack)}
 .stack{display:grid;gap:24px}
-.mapsec{background:#EEF0F1;padding:clamp(32px,4.5vw,56px) 0}
-.mapsec .two{align-items:end}
-.mapsec figure{margin:0;position:relative;max-width:460px;justify-self:start;width:100%;background:#EEF0F1}
-.mapsec .cap{position:absolute;right:8px;top:8px;margin:0;background:rgba(238,240,241,.92);padding:4px 8px;color:var(--char)}
-.mapbox{background:var(--black);color:#fff;padding:clamp(20px,2.6vw,30px);display:flex;flex-direction:column;gap:8px;max-width:380px}
+.mapsec{padding:clamp(24px,4vw,48px) 0 clamp(36px,5vw,64px)}
+.mapfig{position:relative;margin:0;background:#EEF0F1;overflow:hidden}
+.mapfig img{width:100%;height:clamp(300px,36vw,440px);object-fit:cover}
+.mapbox{position:absolute;left:0;bottom:0;background:var(--black);color:#fff;padding:clamp(16px,2.2vw,26px);display:flex;flex-direction:column;gap:6px;max-width:min(80%,360px)}
 .mapbox .lab{color:var(--onblack);font-size:10px}
-.mapbox strong{font-weight:400;font-size:clamp(20px,2.2vw,26px);line-height:1.2}
-.mapbox span:last-child{font-size:15px;line-height:1.5;color:var(--onblack)}
+.mapbox strong{font-weight:400;font-size:clamp(18px,2vw,24px);line-height:1.2}
+.mapbox span:last-child{font-size:14px;line-height:1.5;color:var(--onblack)}
+.mapfig .cap{position:absolute;right:0;top:0;margin:0;background:var(--black);color:#fff;padding:7px 11px}
+.osm{position:absolute;right:0;bottom:0;background:rgba(238,240,241,.92);color:var(--char);padding:4px 9px;font-family:'Geist Mono',monospace;font-size:10px;letter-spacing:.08em}
 .quote blockquote>p{font-weight:300;font-size:clamp(22px,2.9vw,34px);line-height:1.34;letter-spacing:-.01em;max-width:26ch;text-wrap:balance}
 .quote blockquote>p::before{content:"\\201C"}.quote blockquote>p::after{content:"\\201D"}
 .quote cite{display:block;margin-top:22px;font-style:normal}
@@ -120,8 +123,9 @@ h2{font-weight:400;font-size:clamp(26px,3.2vw,40px);line-height:1.14;letter-spac
 footer{background:var(--black);color:rgba(255,255,255,.6);padding:32px 0 40px}
 footer .row{display:flex;flex-wrap:wrap;gap:12px 28px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
 footer a{text-decoration:none}footer a:hover{color:#fff}
-@media (max-width:860px){.two{grid-template-columns:1fr}.view{grid-template-columns:1fr}.mapsec figure{justify-self:start;max-width:420px}.mapbox{max-width:none}}
-@media (max-width:640px){.figs{grid-template-columns:1fr}}
+@media (max-width:1000px){.figs.row{grid-template-columns:1fr 1fr}}
+@media (max-width:860px){.two{grid-template-columns:1fr}.view{grid-template-columns:1fr}}
+@media (max-width:640px){.figs,.figs.row{grid-template-columns:1fr}.mapbox{position:static;max-width:none}.mapfig .cap{top:auto;bottom:auto;position:static;display:block}}
 @media (max-width:520px){header.top nav a{font-size:10px;letter-spacing:.1em}body{font-size:16px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 """
@@ -177,16 +181,16 @@ def build():
         + thismeans("Below the top tier, buyers have room to negotiate. At the very top, the best homes still move quickly, and many of the strongest opportunities never reach the open market.") + '</div>'
         + photo(P("ph_london_living_room", LONDON_LIV, "Bright living room with tall windows and views across central London", sizes="(max-width:860px) 100vw, 520px")) + '</div></div></section>')
     # 5.4 London figures (heading left, 2x2 right)
-    add('<section style="padding-top:0"><div class="wrap"><div class="two"><div><span class="lab">LONDON · £5M+ MARKET · Q3 2026</span><h2>Fewer sales, but spending held up</h2><span class="src">SOURCES: SAVILLS, KNIGHT FRANK</span></div><div class="figs">'
+    add('<section style="padding-top:0"><div class="wrap"><span class="lab">LONDON · £5M+ MARKET · Q3 2026</span><h2>Fewer sales, but spending held up</h2><div class="figs row">'
         + fig("−12%", "Transactions above £5m, year on year") + fig("−3%", "Total spend above £5m, year on year")
         + fig("62%", "of £5m+ spending is on homes above £10m, the highest share in seven years") + fig("−2.1%", "Prime central London prices, year to October")
-        + '</div></div></div></section>')
+        + '</div><span class="src">SOURCES: SAVILLS, KNIGHT FRANK</span></div></section>')
     # 5.5 London case study
     add('<section style="padding-top:0"><div class="wrap"><div class="two"><div><span class="lab">FROM OUR DESK · LONDON</span><h2>Marylebone. A family home found off-market</h2><div class="copy">'
         '<p>A family had spent almost two years searching for a London home with other agents, without success. They wanted a new three-bedroom apartment of around 100 sq m in Marylebone.</p>'
         '<p>We found it through our own network: a fully renovated apartment on the Hyde Park side of Marylebone that was never listed publicly. The family were the first to view it, while works were still under way.</p>'
         '<p>We negotiated the finish to the family\'s own specification, including parquet and colours, and secured air conditioning, for which freeholder consent may be required, depending on the lease and building requirements. We ran the legal process in parallel with the renovation, so contracts were exchanged on the day the home was ready, within the family\'s budget.</p></div></div>'
-        '<figure style="max-width:380px;justify-self:start;width:100%">' + P("photo_marylebone", MARY, "Renovated apartment with herringbone parquet flooring and tall windows", sizes="(max-width:860px) 90vw, 380px") + '<figcaption class="cap">THE APARTMENT, ON COMPLETION</figcaption></figure></div></div></section>')
+        '<figure style="max-width:320px;justify-self:start;width:100%">' + P("photo_marylebone", MARY, "Renovated apartment with herringbone parquet flooring and tall windows", sizes="(max-width:860px) 90vw, 320px") + '<figcaption class="cap">THE APARTMENT, ON COMPLETION</figcaption></figure></div></div></section>')
     # 5.6 London map
     add(mapfig("london", "Marylebone, London", "Three bedrooms, around 100 sq m. Never listed publicly.", "Street map of central London showing Marylebone, Mayfair, Knightsbridge, Belgravia and Kensington"))
     # 5.7 testimonial
@@ -202,10 +206,10 @@ def build():
         + thismeans("A more measured market rewards preparation. Motivated sellers and well-structured offers are creating real opportunities for buyers who know exactly what they want.") + '</div>'
         + photo(P("ph_dubai_bedroom", DXB_BED, "Bedroom with floor-to-ceiling windows and a view of the Dubai skyline", sizes="(max-width:860px) 100vw, 520px")) + '</div></div></section>')
     # 5.10 Dubai figures
-    add('<section style="padding-top:0"><div class="wrap"><div class="two"><div><span class="lab">DUBAI · Q3 2026</span><h2>Prices rising, the very top cooling</h2><span class="src">SOURCES: SAVILLS, KNIGHT FRANK</span></div><div class="figs">'
+    add('<section style="padding-top:0"><div class="wrap"><span class="lab">DUBAI · Q3 2026</span><h2>Prices rising, the very top cooling</h2><div class="figs row">'
         + fig("+4.0%", "Prime apartment prices, year on year") + fig("+3.6%", "Villas and townhouses, year on year")
         + fig("86", "Sales above US$10m in Q3, down from 131 in the previous quarter") + fig("~34,500", "Residential transactions, worth AED 70.8 billion")
-        + '</div></div></div></section>')
+        + '</div><span class="src">SOURCES: SAVILLS, KNIGHT FRANK</span></div></section>')
     # 5.11 Dubai case study (text left, two photos right)
     add('<!-- TODO: Trakheesi / Madmoun if required -->')
     add('<section style="padding-top:0"><div class="wrap"><div class="two"><div><span class="lab">FROM OUR DESK · DUBAI</span><h2 style="margin-bottom:8px">Peninsula, Business Bay</h2><p class="sd" style="color:var(--char);margin:0 0 22px">The right home, below asking</p><div class="copy">'
@@ -219,7 +223,7 @@ def build():
     add(mapfig("dubai", "Peninsula, Business Bay", "Three bedrooms with canal views. 15% below asking.", "Street map of central Dubai showing Downtown, Business Bay, DIFC and Al Wasl"))
     # 5.13 result
     add('<section class="dark"><div class="wrap"><div class="two" style="align-items:center"><figure class="ph" style="background:none">' + P("pen_exterior", PENX, "Exterior of a modern waterfront residential building in Business Bay", sizes="(max-width:860px) 100vw, 520px") + '</figure>'
-        '<div><span class="lab">THE RESULT</span><div class="num" style="margin-top:16px;font-size:clamp(72px,10vw,128px)">15%</div><p style="margin-top:14px;font-size:clamp(17px,1.8vw,21px);max-width:28ch;color:var(--onblack)">below the asking price, and below the original launch price</p></div></div></div></section>')
+        '<div><span class="lab">THE RESULT</span><div class="num" style="margin-top:16px;font-size:clamp(56px,7vw,88px)">15%</div><p style="margin-top:14px;font-size:clamp(17px,1.8vw,21px);max-width:28ch;color:var(--onblack)">below the asking price, and below the original launch price</p></div></div></div></section>')
     # 5.14 Dubai view
     add('<section><div class="wrap"><span class="lab">DUBAI · OUR VIEW FOR 2027</span><h2>What this means for you</h2>' + view_list([
         ("If you are considering a property purchase.", "Dubai continues to present opportunities for buyers, depending on their individual objectives. Recent market data indicates continued transaction activity and growth in selected segments. With the ultra-prime end cooling, buyers may have more time to choose and more room to agree terms."),
