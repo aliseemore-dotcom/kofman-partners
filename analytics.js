@@ -91,6 +91,8 @@
     if (!a) return;
     var href = a.getAttribute('href') || '', place = a.getAttribute('data-analytics') || '';
     var page = location.pathname;
+    var ev = a.getAttribute('data-event');
+    if (ev) return window.kpTrack(ev, { page_path: page, placement: place });
     if (/^https?:\/\/wa\.me\//.test(href)) return window.kpTrack('whatsapp_click', { page_path: page, placement: place });
     if (/^mailto:/i.test(href)) return window.kpTrack('email_click', { page_path: page, placement: place });
     if (/^tel:/i.test(href)) return window.kpTrack('phone_click', { page_path: page, placement: place });
