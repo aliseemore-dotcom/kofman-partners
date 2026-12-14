@@ -130,6 +130,9 @@ footer a{text-decoration:none}footer a:hover{color:#fff}
 .dl{margin-top:0;border:1px solid var(--black);padding:14px 26px;text-decoration:none;letter-spacing:.16em}
 .dl:hover{background:var(--black);color:#fff}
 picture{display:block}
+.home{display:inline-block;margin-bottom:28px;font-family:'Geist Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--onblack);padding:6px 0;border-bottom:1px solid rgba(255,255,255,.35)}
+.home:hover{color:#fff;border-bottom-color:#fff}
+footer a:hover{text-decoration:underline;text-underline-offset:5px}
 .city{border-top:4px solid var(--black)}
 .photo-two{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:stretch}
 .photo-two .ph{height:100%;min-height:320px}
@@ -189,7 +192,7 @@ def build():
 <main>
 """ % dict(site=SITE, slug=SLUG, a=A, css=CSS))
     # 5.1 hero
-    add('<section class="dark hero"><div class="wrap"><span class="lab">DECEMBER 2026 · MARKET NOTES</span><h1>London. Dubai. Beyond.</h1><p class="stand">What we\'re seeing in London and Dubai this winter</p></div></section>')
+    add('<section class="dark hero"><div class="wrap"><a class="home" href="/">← Back to home page</a><span class="lab">DECEMBER 2026 · MARKET NOTES</span><h1>London. Dubai. Beyond.</h1><p class="stand">What we\'re seeing in London and Dubai this winter</p></div></section>')
     # 5.2 intro
     add('<section class="intro"><div class="wrap introrow"><!-- COPY: pending approval --><p class="lead">Welcome to our first market notes: a short note on what we\'re seeing across London and Dubai, and what it means if you\'re considering your next move.</p>'
         '<!-- TODO: replace href="#" with the final approved PDF --><a class="dl" href="#" data-event="pdf_download" data-analytics="market_notes_pdf">Download the PDF</a></div></section>')
@@ -272,7 +275,7 @@ def build():
         '<div class="co"><p>Kofman + Partners Limited · Registered in England and Wales, Company No. 10560257 · Registered office: 590 Green Lanes, London N13 5RY · Trading address: 12 Hay Hill, London W1J 8NR</p>'
         '<p>K P D Real Estate Brokerage L.L.C · RERA ORN 34639 · Business Bay, Dubai</p></div></div></section>')
     add('<script>(function(){var ids=["london","our-view","dubai","our-view-dubai","contact"],map={"our-view-dubai":"our-view"},links={},t=0;document.querySelectorAll("header.top nav a").forEach(function(a){links[a.getAttribute("href").slice(1)]=a});function upd(){t=0;var cur=null,line=window.innerHeight*.4;ids.forEach(function(i){var el=document.getElementById(i);if(el&&el.getBoundingClientRect().top<=line)cur=map[i]||i});Object.keys(links).forEach(function(k){links[k].classList.toggle("on",k===cur)})}window.addEventListener("scroll",function(){if(!t)t=requestAnimationFrame(upd)},{passive:true});upd()})();</script>')
-    add('</main><footer><div class="wrap"><div class="row"><span>©2026 Kofman + Partners Limited</span><a href="https://www.instagram.com/kofmanpartners" target="_blank" rel="noopener">Instagram</a><a href="https://uk.linkedin.com/company/kofmanpartners" target="_blank" rel="noopener">LinkedIn</a><a href="#" data-cookie-settings>Cookies</a><a href="%s" target="_blank" rel="noopener">Privacy</a><a href="/legal">Legal</a></div></div></footer></body></html>\n' % PRIVACY)
+    add('</main><footer><div class="wrap"><div class="row"><a href="/">← Back to home page</a><span>©2026 Kofman + Partners Limited</span><a href="https://www.instagram.com/kofmanpartners" target="_blank" rel="noopener">Instagram</a><a href="https://uk.linkedin.com/company/kofmanpartners" target="_blank" rel="noopener">LinkedIn</a><a href="#" data-cookie-settings>Cookies</a><a href="%s" target="_blank" rel="noopener">Privacy</a><a href="/legal">Legal</a></div></div></footer></body></html>\n' % PRIVACY)
     out = os.path.join(ROOT, "insights", "market-notes-december-2026")
     os.makedirs(out, exist_ok=True)
     open(os.path.join(out, "index.html"), "w", encoding="utf-8").write("\n".join(h))

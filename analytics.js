@@ -117,7 +117,9 @@
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var box = null;
-  function hideBanner() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; }
+  function pad() { document.body.style.paddingBottom = box ? (box.offsetHeight + 28) + 'px' : ''; }
+  window.addEventListener('resize', function () { if (box) pad(); });
+  function hideBanner() { if (box && box.parentNode) box.parentNode.removeChild(box); box = null; pad(); }
   function showBanner() {
     if (box) return;
     box = document.createElement('div');
@@ -133,6 +135,7 @@
       saveChoice(v); apply(v); hideBanner();
     });
     document.body.appendChild(box);
+    pad();
   }
   document.addEventListener('click', function (e) {
     var l = e.target.closest && e.target.closest('[data-cookie-settings]');
