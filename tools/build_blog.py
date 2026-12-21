@@ -195,7 +195,7 @@ def main():
     for p in posts:
         cover = '<img class="cover" src="%s" alt="">' % esc(p["image"]) if p.get("image") else ""
         body = ('<article><span class="eyebrow">Blog</span><h1>%s</h1><p style="margin:18px 0 0"><span class="date">%s</span></p>%s<div class="body">%s</div>'
-                '<div class="cta">To discuss this with an adviser, email <a href="mailto:office@kofmanpartners.com">office@kofmanpartners.com</a> or call <a href="tel:+447822012912" style="text-decoration:none">+44 7822 012912</a>.</div>'
+                '<div class="cta">To discuss this with an adviser, email <a href="mailto:office@kofmanpartners.com">office@kofmanpartners.com</a> or call <a href="tel:+447563724825" style="text-decoration:none">+44 7563 724825</a>.</div>'
                 '<a class="back" href="/blog">All articles</a> <a class="back" href="/" style="margin-left:24px">Back to home page</a></article>') % (esc(p["title"]), p["pretty"], cover, p["body"])
         d = os.path.join(OUT, p["slug"]); os.makedirs(d)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(
