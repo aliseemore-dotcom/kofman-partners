@@ -348,7 +348,7 @@ header [data-pad] > a img{width:220px !important}
         <a data-analytics="contact_whatsapp" href="{{ waContact }}" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--ink-0);color:var(--ink-950);padding:16px 28px;font-family:var(--font-label);font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink-0);min-width:200px;box-sizing:border-box" style-hover="background:var(--charcoal);color:var(--ink-0)">WhatsApp →</a>
         <a data-analytics="contact_email" href="mailto:office@kofmanpartners.com?subject=Residential%20enquiry" style="display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:200px;background:transparent;color:var(--ink-0);padding:16px 28px;font-family:var(--font-label);font-size:0.75rem;letter-spacing:0.16em;text-transform:uppercase;text-decoration:none;border:1px solid var(--ink-0);box-sizing:border-box" style-hover="background:var(--ink-0);color:var(--ink-950)">Email →</a>
       </div>
-      <span style="font-family:var(--font-label);font-size:var(--text-small);color:var(--ink-300)">or call <a data-analytics="contact_phone_tap" href="tel:+447563724825" style="font-family:var(--font-num);color:var(--ink-0);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;display:inline-block;padding:10px 0" style-hover="color:var(--ink-300)">+44 7563 724825</a></span>
+      <span style="font-family:var(--font-label);font-size:var(--text-small);color:var(--ink-300)">or call <a data-analytics="contact_phone_tap" href="tel:+447822012912" style="font-family:var(--font-num);color:var(--ink-0);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;display:inline-block;padding:10px 0" style-hover="color:var(--ink-300)">+44 7822 012912</a></span>
       <span style="font-family:var(--font-label);font-size:var(--text-eyebrow);letter-spacing:0.06em;color:var(--ink-500)">Your enquiry stays confidential.</span>
     </div>
   </section>
@@ -368,7 +368,7 @@ header [data-pad] > a img{width:220px !important}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;whatsappNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;447563724825&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Behaviour&quot;},&quot;whatsappBar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;whatsappNumber&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;447822012912&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Behaviour&quot;},&quot;whatsappBar&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Behaviour&quot;}}">
 const TX = {
   uk: [
     { slot:'kp-res-card-1', src:'assets/rev/res/01_chelsea-barracks_exterior.jpg', alt:'Chelsea Barracks exterior', name:'Chelsea Barracks', price:'From £3.2m', pos:'center' },
@@ -432,7 +432,7 @@ class Component extends DCLogic {
   }
 
   wa(text){
-    const num = this.props.whatsappNumber || '447563724825';
+    const num = this.props.whatsappNumber || '447822012912';
     return 'https://wa.me/' + num + '?text=' + encodeURIComponent(text);
   }
 
